@@ -11,7 +11,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#05030d}
 body{background:radial-gradient(90% 55% at 50% 42%,#26094a,#05030d 75%) #05030d;color:#efe6ff;font:italic clamp(25px,7vw,38px)/1.3 Georgia,'Times New Roman',serif;text-align:center}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
-p{position:fixed;left:20px;right:20px;top:73%;margin:0;pointer-events:none;text-shadow:0 2px 4px #000,0 0 12px #000,0 0 22px #000;transition:opacity 1.2s}
+p{position:fixed;left:20px;right:20px;top:73%;margin:0;pointer-events:none;text-shadow:0 2px 4px #000,0 0 12px #000,0 0 22px #000;transition:opacity .6s}
 p.off{opacity:0}
 small{display:block;font-size:.65em;opacity:.7}
 #m{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;border:0;border-radius:50%;width:44px;height:44px;background:#ffffff1f;font-size:20px}
@@ -92,13 +92,13 @@ function draw(t){
  else if(burst&&age<2.4){g.globalAlpha=(2.4-age)/.8;dot(1,cx,cy,90+(age-1.6)*500);g.globalAlpha=1}
  requestAnimationFrame(draw);
 }
-function say(h){w.classList.add('off');setTimeout(()=>{if(h){w.innerHTML=h;w.classList.remove('off')}},1300)}
+function say(h){w.classList.add('off');setTimeout(()=>{if(h){w.innerHTML=h;w.classList.remove('off')}},600)}
 function start(){
  if(open)return;open=now||1;say('');
  try{music();mute.hidden=false}catch(e){}
  navigator.vibrate&&setTimeout(()=>navigator.vibrate([60,90,120]),1600);
- for(let i=0;i<10;i++)setTimeout(()=>boom(W*(.15+rnd()*.7),H*(.1+rnd()*.35)),26300+i*500);
- [[4500,'среди миллионов огней'],[9500,'я нашёл только один'],[14500,'это ты'],[19500,'я люблю тебя'],[25000,'С Новым годом, любимая ❤<small>пусть 2027-й будет нашим</small>']].forEach(([ms,h])=>setTimeout(()=>say(h),ms));
+ for(let i=0;i<10;i++)setTimeout(()=>boom(W*(.15+rnd()*.7),H*(.1+rnd()*.35)),18400+i*500);
+ [[2200,'среди миллионов огней'],[4800,'я нашёл только один'],[7400,'это ты'],[10000,'моё чудо'],[12600,'моё счастье'],[15200,'я очень тебя люблю'],[17800,'С Новым годом, любимая ❤<small>пусть 2027-й будет нашим</small>']].forEach(([ms,h])=>setTimeout(()=>say(h),ms));
 }
 c.onpointerdown=e=>{mx=e.clientX;my=e.clientY};
 c.onclick=e=>{if(!open)start();else{ac&&ac.resume();if(burst)boom(e.clientX,e.clientY,true)}};
