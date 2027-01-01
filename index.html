@@ -19,6 +19,7 @@ small{display:block;font-size:.65em;opacity:.7}
 </head>
 <body>
 <canvas id="c" tabindex="0" role="button" aria-label="Открыть"></canvas>
+<canvas id="t" style="pointer-events:none"></canvas>
 <button id="m" aria-label="Звук" hidden>🔊</button>
 <p id="w" aria-live="polite">это только для тебя<small>коснись темноты</small></p>
 <script>
@@ -50,7 +51,8 @@ function music(){
  }},100);
 }
 function boom(x,y,love){const col=rnd()*3|0;for(let i=0;i<(love?14:60);i++){const a=rnd()*6.283,v=1+rnd()*(love?3:6);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(love?3:0),l:1,col,love,s:love?14+rnd()*18:2+rnd()*2.5})}}
-function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}
+const tc=document.getElementById('t'),x2=tc.getContext('2d');
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=tc.width=W*d;c.height=tc.height=H*d;g.setTransform(d,0,0,d,0,0);x2.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',size);size();
 const P=Array.from({length:1800},(_,i)=>{
  const t=rnd()*6.283,r=rnd()<.6?.9+rnd()*.1:Math.sqrt(rnd()),d=.05+rnd()**1.5*.95;
@@ -75,7 +77,7 @@ function draw(t){
    tx=cx+Math.cos(n)*rr;ty=cy+Math.sin(n)*rr*.55;e=open?.12:.05;
   }else{
    e=Math.min(.12,(age-1.6)*.03);
-   if(p.ring){const n=p.a+t/1800;f=1+Math.sin(n)*.4;tx=cx+Math.cos(n)*k*19;ty=cy+k*2+Math.sin(n)*k*5}
+   if(p.ring){const n=p.a+t/1800;f=.7;tx=cx+Math.cos(n)*k*19;ty=cy+k*7-Math.abs(Math.sin(n))*k*6}
    else{f=1+(p.hx*sa+p.hz*ca)/55;tx=cx+(p.hx*ca-p.hz*sa)*k*f;ty=cy+p.hy*k*f}
   }
   const dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;
@@ -84,7 +86,13 @@ function draw(t){
   dot(p.c,p.x,p.y,p.s*f*(open?1.1:.85)*(1+Math.sin(t/300+p.ph)*.4));
  }
  g.textAlign='center';
- if(burst&&age>4){const R2=Math.min(W*.36,260);g.fillStyle='#e8dcff';WORDS.forEach((s,i)=>{const n=t/2600+i*1.047,z=Math.sin(n);g.globalAlpha=Math.min(1,(age-4)/2)*(.55+z*.45);g.font=`italic ${19+z*6}px Georgia,serif`;g.fillText(s,cx+Math.cos(n)*R2,cy+k*9+z*R2*.28)})}
+ x2.clearRect(0,0,W,H);
+ if(burst&&age>3.5){
+  const u=Math.min(W,H*.7)/40,R=u*19,text='я люблю тебя ♥ ты моё счастье ♥ только ты ♥ '.repeat(2);
+  x2.font='italic bold 19px Georgia,serif';x2.textAlign='center';x2.fillStyle='#fff';x2.shadowColor='#000';x2.shadowBlur=8;
+  const ws=[...text].map(ch=>x2.measureText(ch).width),L=ws.reduce((a,b)=>a+b,0);let at=0;
+  [...text].forEach((ch,i)=>{const px=((at+ws[i]/2-t*.03)%L+L)%L-L/2,q=px/R;at+=ws[i];if(Math.abs(q)<1){x2.globalAlpha=Math.min(1,(1-Math.abs(q))*5)*Math.min(1,age-3.5);x2.fillText(ch,cx+px,cy+u*7+Math.sqrt(1-q*q)*u*6)}});
+ }
  if(open&&rnd()<.008)fx.push({x:rnd()*W*.7,y:rnd()*H*.3,vx:12,vy:4,l:.8,col:2,s:3});
  fx=fx.filter(o=>{o.x+=o.vx;o.y+=o.vy;o.vx*=.975;o.vy=o.vy*.975+.06;o.l-=.012;g.globalAlpha=Math.max(0,o.l);if(o.love){g.font=o.s+'px serif';g.fillStyle='#ff4d7d';g.fillText('❤',o.x,o.y)}else dot(o.col,o.x,o.y,o.s);return o.l>0});
  g.globalAlpha=1;
